@@ -1,0 +1,20 @@
+{
+  "dsg": "привет, мир",
+  "number_integer": 45,
+  "number_negative": 0,
+  "number_float": 3.14,
+  "number_exponent\uaaaa": 20e-432423,
+  "boolean_true": true,
+  "boolean_false": false,
+  "null_value": null,
+  "array_empty\u1234": [],
+  "array_mixed": [1, "два", true, null, 3.5, [1, 2], {"k": "v"}],
+  "object_empty": {},
+  "object_nested": {
+    "inner": {
+      "deep": {
+        "value": "вложенность"
+      }
+    }
+  }
+}
