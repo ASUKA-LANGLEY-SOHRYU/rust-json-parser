@@ -8,7 +8,13 @@
   "boolean_false": false,
   "null_value": null,
   "array_empty\u1234": [],
-  "array_mixed": [1, "два", true, null, 3.5, [1, 2], {"k": "v"}],
+  "array_mixed": [1,"два", 
+     true, 
+     null, 
+     3.5, 
+     [1, 2], 
+     {"k": "v"}
+    ],
   "object_empty": {},
   "object_nested": {
     "inner": {
