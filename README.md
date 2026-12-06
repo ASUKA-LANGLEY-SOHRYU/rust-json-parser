@@ -22,13 +22,20 @@ cargo test
 ## Использование как библиотеки
 
 ```rust
-use jsonparser::JsonParser;
+use jsonparser::{JsonParser, JsonSerializer};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let value = JsonParser::parse_str(r#"{"hello": "world"}"#)?;
     println!("{value:#?}");
+
+    let serializer = JsonSerializer::create(&value);
+    println!("{}", serializer.to_json());
+    println!("{}", serializer.to_pretty_json());
+
     Ok(())
 }
 ```
 
 Для чтения JSON из файла используйте `JsonParser::parse_file("path/to/file.json")`.
+
+`JsonSerializer::create(&value)` создаёт сериализатор для `JsonNode`. Метод `to_json()` возвращает компактную JSON-строку, а `to_pretty_json()` — форматированную с отступами.
