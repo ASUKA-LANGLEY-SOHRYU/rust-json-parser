@@ -1,8 +1,8 @@
 use crate::JsonNode;
 
-/// Converts a Rust value directly into a compact JSON string.
+/// Converts a Rust value directly into a JSON string.
 ///
-/// Implement [`ToJsonNode`] for the type; this trait then provides `to_json`.
+/// Implement [`ToJsonNode`] for the type; this trait then provides `to_json` and `to_pretty_json`.
 pub trait ToJson: ToJsonNode {
     /// Converts `self` to a compact JSON string.
     fn to_json(&self) -> String {
