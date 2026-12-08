@@ -13,7 +13,7 @@ pub fn derive_to_json_node(input: TokenStream) -> TokenStream {
     };
 
     let Named(fields) = &data_struct.fields else {
-        unimplemented!(); // Onle named fields
+        unimplemented!(); // Only named fields
     };
 
     let mut generics = input.generics.clone();
@@ -60,7 +60,7 @@ pub fn derive_from_json_node(input: TokenStream) -> TokenStream {
     };
 
     let Named(fields) = &data_struct.fields else {
-        unimplemented!(); // Onle named fields
+        unimplemented!(); // Only named fields
     };
 
     let fields_count = fields.named.len();
