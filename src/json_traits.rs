@@ -8,6 +8,11 @@ pub trait ToJson: ToJsonNode {
     fn to_json(&self) -> String {
         crate::JsonSerializer::create(&self.to_json_node()).to_json()
     }
+
+    /// Converts `self` to a pretty JSON string.
+    fn to_pretty_json(&self) -> String {
+        crate::JsonSerializer::create(&self.to_json_node()).to_pretty_json()
+    }
 }
 
 impl<T: ToJsonNode + ?Sized> ToJson for T {}

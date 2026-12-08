@@ -94,3 +94,42 @@ fn main() -> Result<(), String> {
 ```
 
 Для `bool`, `String`, целых чисел, `f32`, `f64`, `Option<T>`, `Vec<T>` и `HashMap<String, T>` реализации уже есть. Их можно использовать внутри собственных `ToJsonNode` и `FromJsonNode`, как в примере выше. При сериализации `NaN` и бесконечности преобразуются в `null`, поскольку JSON не имеет для них числовых значений.
+
+## Макросы для структур
+
+Крейт `json_node_derive` содержит derive-макросы `ToJsonNode` и `FromJsonNode`. Они автоматически реализуют одноимённые трейты для структур с именованными полями: поля преобразуются в свойства JSON-объекта, а при чтении JSON значения свойств преобразуются обратно в типы полей. Типы полей должны реализовывать соответствующий трейт. Макросы поддерживают только структуры с именованными полями.
+
+```rust
+use jsonparser::{FromJson, ToJson};
+use json_node_derive::{FromJsonNode, ToJsonNode};
+
+#[derive(ToJsonNode, FromJsonNode)]
+struct User {
+    name: String,
+    age: u8,
+    address: Address,
+}
+
+#[derive(ToJsonNode, FromJsonNode)]
+struct Address {
+    city: String,
+    street: String,
+}
+
+fn main() -> Result<(), String> {
+    let user = User {
+        name: "Аня".into(),
+        age: 15,
+        address: Address {
+            city: "Москва".into(),
+            street: "Тверская".into(),
+        },
+    };
+
+    let json = user.to_json();
+    let restored = User::from_json(&json)?;
+    Ok(())
+}
+```
+
+`ToJson` и `FromJson` предоставляют методы `to_json()` и `from_json()` поверх сгенерированных реализаций. Для использования макросов добавьте `json_node_derive` в зависимости проекта.
