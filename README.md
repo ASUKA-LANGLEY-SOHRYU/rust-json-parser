@@ -1,25 +1,27 @@
 # jsonparser
 
-Минимальный JSON-парсер на Rust. Проект разбирает JSON-текст или UTF-8-файл в дерево значений: `null`, логические значения, числа, строки, массивы и объекты. Парсер также проверяет корректность JSON и возвращает ошибку при неверном вводе.
+[Русская версия](README.ru.md)
 
-## Сборка и запуск
+A minimal JSON parser written in Rust. It parses JSON text or a UTF-8 file into a tree of values: `null`, booleans, numbers, strings, arrays, and objects. The parser also validates JSON and returns an error for invalid input.
 
-Нужен установленный [Rust](https://www.rust-lang.org/tools/install) с Cargo.
+## Build and run
+
+Install [Rust](https://www.rust-lang.org/tools/install) with Cargo.
 
 ```bash
 cargo build
 cargo run
 ```
 
-Запуск использует пример `samples/json1.json` и выводит разобранное дерево в консоль.
+By default, the program reads `samples/json1.json` and prints the parsed tree to the console.
 
-## Тесты
+## Tests
 
 ```bash
 cargo test
 ```
 
-## Использование как библиотеки
+## Use as a library
 
 ```rust
 use jsonparser::{JsonParser, JsonSerializer};
@@ -36,13 +38,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Для чтения JSON из файла используйте `JsonParser::parse_file("path/to/file.json")`.
+To read JSON from a file, use `JsonParser::parse_file("path/to/file.json")`.
 
-`JsonSerializer::create(&value)` создаёт сериализатор для `JsonNode`. Метод `to_json()` возвращает компактную JSON-строку, а `to_pretty_json()` — форматированную с отступами.
+`JsonSerializer::create(&value)` creates a serializer for a `JsonNode`. The `to_json()` method returns a compact JSON string, while `to_pretty_json()` returns a formatted string with indentation.
 
-## Преобразование структур
+## Converting structures
 
-Трейты `ToJson` и `FromJson` позволяют преобразовывать значения в JSON-строку и создавать значения из JSON-строки. Для пользовательской структуры реализуйте `ToJsonNode` и `FromJsonNode`: `ToJson` и `FromJson` предоставят методы `to_json()` и `from_json()`.
+The `ToJson` and `FromJson` traits convert values to JSON strings and create values from JSON strings. For a custom structure, implement `ToJsonNode` and `FromJsonNode`; `ToJson` and `FromJson` then provide the `to_json()` and `from_json()` methods.
 
 ```rust
 use std::collections::HashMap;
@@ -67,14 +69,14 @@ impl ToJsonNode for User {
 impl FromJsonNode for User {
     fn from_json_node(node: JsonNode) -> Result<Self, String> {
         let JsonNode::Object(mut fields) = node else {
-            return Err("ожидался JSON-объект".into());
+            return Err("expected a JSON object".into());
         };
 
         let name = String::from_json_node(
-            fields.remove("name").ok_or("отсутствует поле `name`")?,
+            fields.remove("name").ok_or("missing field `name`")?,
         )?;
         let age = u8::from_json_node(
-            fields.remove("age").ok_or("отсутствует поле `age`")?,
+            fields.remove("age").ok_or("missing field `age`")?,
         )?;
 
         Ok(Self { name, age })
@@ -83,7 +85,7 @@ impl FromJsonNode for User {
 
 fn main() -> Result<(), String> {
     let user = User {
-        name: "Аня".into(),
+        name: "Anya".into(),
         age: 15,
     };
 
@@ -93,11 +95,11 @@ fn main() -> Result<(), String> {
 }
 ```
 
-Для `bool`, `String`, целых чисел, `f32`, `f64`, `Option<T>`, `Vec<T>` и `HashMap<String, T>` реализации уже есть. Их можно использовать внутри собственных `ToJsonNode` и `FromJsonNode`, как в примере выше. При сериализации `NaN` и бесконечности преобразуются в `null`, поскольку JSON не имеет для них числовых значений.
+Implementations are provided for `bool`, `String`, integer types, `f32`, `f64`, `Option<T>`, `Vec<T>`, and `HashMap<String, T>`. These types can be used inside custom `ToJsonNode` and `FromJsonNode` implementations, as shown above. When serialized, `NaN` and infinity become `null`, since JSON has no numeric representation for them.
 
-## Макросы для структур
+## Derive macros for structures
 
-Крейт `json_node_derive` содержит derive-макросы `ToJsonNode` и `FromJsonNode`. Они автоматически реализуют одноимённые трейты для структур с именованными полями: поля преобразуются в свойства JSON-объекта, а при чтении JSON значения свойств преобразуются обратно в типы полей. Типы полей должны реализовывать соответствующий трейт. Макросы поддерживают только структуры с именованными полями.
+The `json_node_derive` crate provides the `ToJsonNode` and `FromJsonNode` derive macros. They automatically implement the corresponding traits for structs with named fields: fields are converted to JSON object properties, and JSON property values are converted back to the field types when parsing. Field types must implement the corresponding trait. The macros support only structs with named fields.
 
 ```rust
 use jsonparser::{FromJson, ToJson};
@@ -118,11 +120,11 @@ struct Address {
 
 fn main() -> Result<(), String> {
     let user = User {
-        name: "Аня".into(),
+        name: "Anya".into(),
         age: 15,
         address: Address {
-            city: "Москва".into(),
-            street: "Тверская".into(),
+            city: "Moscow".into(),
+            street: "Tverskaya".into(),
         },
     };
 
@@ -132,4 +134,4 @@ fn main() -> Result<(), String> {
 }
 ```
 
-`ToJson` и `FromJson` предоставляют методы `to_json()` и `from_json()` поверх сгенерированных реализаций. Для использования макросов добавьте `json_node_derive` в зависимости проекта.
+`ToJson` and `FromJson` provide the `to_json()` and `from_json()` methods on top of the generated implementations. Add `json_node_derive` to your project's dependencies to use the macros.
