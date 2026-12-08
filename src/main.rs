@@ -1,4 +1,3 @@
-use json_node_derive::{FromJsonNode, ToJsonNode};
 use jsonparser::{FromJson, FromJsonNode, ToJson, ToJsonNode};
 
 #[derive(Debug, ToJsonNode, FromJsonNode)]
