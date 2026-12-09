@@ -1,3 +1,5 @@
+mod benchmark;
+
 use jsonparser::{FromJson, FromJsonNode, ToJson, ToJsonNode};
 
 #[derive(Debug, ToJsonNode, FromJsonNode)]
@@ -19,39 +21,7 @@ struct SomeData<T: ToJsonNode + FromJsonNode> {
 }
 
 fn main() {
-    // let val = match JsonParser::parse_file("samples/json1.json") {
-    //     Ok(value) => {
-    //         println!("{value:#?}");
-    //         value
-    //     }
-    //     Err(error) => {
-    //         eprintln!("JSON parse error: {error}");
-    //         return;
-    //     }
-    // };
-
-    // let serializer = JsonSerializer::create(&val);
-    // let json = serializer.to_pretty_json();
-    // println!("{}", json);
-
-    let some_data = SomeData {
-        aboba: vec![1, 2, 3],
-    };
-
-    let user = User {
-        name: "Mike".to_owned(),
-        age: 67,
-        email: "email@67.com".to_owned(),
-        password: "secret".to_owned(),
-        data: Some(some_data),
-    };
-    println!("{}", user.to_pretty_json());
-    let user2 = match User::from_json(&user.to_json()) {
-        Ok(res) => res,
-        Err(err) => {
-            eprintln!("{}", err);
-            return;
-        }
-    };
-    println!("{:?}", user2)
+    if let Err(error) = benchmark::run("samples/large-file.json", 100) {
+        eprintln!("Benchmark failed: {error}");
+    }
 }
