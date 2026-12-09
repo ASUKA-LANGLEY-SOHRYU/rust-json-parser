@@ -26,15 +26,11 @@ pub fn run(path: &str, iterations: usize) -> Result<(), Box<dyn Error>> {
         black_box(JsonParser::from_file(path)?.parse()?);
 
         let now = Instant::now();
-        if now.duration_since(last_report) >= Duration::from_millis(250)
-            || completed == iterations
-        {
+        if now.duration_since(last_report) >= Duration::from_millis(250) || completed == iterations {
             let interval_iterations = completed - last_reported_iteration;
             let interval_seconds = now.duration_since(last_report).as_secs_f64();
             let speed = interval_iterations as f64 / interval_seconds;
-            print!(
-                "\rProgress: {completed}/{iterations} iterations | {speed:.1} iterations/s"
-            );
+            print!("\rProgress: {completed}/{iterations} iterations | {speed:.1} iterations/s");
             io::stdout().flush()?;
             last_report = now;
             last_reported_iteration = completed;
