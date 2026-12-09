@@ -101,6 +101,16 @@ Implementations are provided for `bool`, `String`, integer types, `f32`, `f64`, 
 
 The `json_node_derive` crate provides the `ToJsonNode` and `FromJsonNode` derive macros. They automatically implement the corresponding traits for structs with named fields: fields are converted to JSON object properties, and JSON property values are converted back to the field types when parsing. Field types must implement the corresponding trait. The macros support only structs with named fields.
 
+Use `#[json_properties(...)]` on a field to customize its JSON property:
+
+| Option | Effect |
+| --- | --- |
+| `name = "property"` | Use the given JSON property name instead of the Rust field name. |
+| `ignore` | Omit the field from the object produced by `ToJsonNode`. |
+| `default = expression` | In `FromJsonNode`, use the expression if the property is missing. |
+
+Without a default, a missing property causes deserialization to return an error. The `ignore` option currently affects serialization; deserialization still expects the field unless a default is provided.
+
 ```rust
 use jsonparser::{FromJson, ToJson};
 use json_node_derive::{FromJsonNode, ToJsonNode};

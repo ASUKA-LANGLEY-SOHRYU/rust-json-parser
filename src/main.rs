@@ -2,11 +2,15 @@ use jsonparser::{FromJson, FromJsonNode, ToJson, ToJsonNode};
 
 #[derive(Debug, ToJsonNode, FromJsonNode)]
 struct User {
+    #[json_properties(name="username")]
     name: String,
+    #[json_properties(ignore, default = 100)]
     age: u8,
     email: String,
+    #[json_properties(ignore, default = "***".to_owned(), name="pass")]
     password: String,
-    data: Option<SomeData<i128>>,
+    #[json_properties(ignore, default=None)]
+    data: core::option::Option<SomeData<i128>>,
 }
 
 #[derive(Debug, ToJsonNode, FromJsonNode)]
@@ -42,9 +46,12 @@ fn main() {
         data: Some(some_data),
     };
     println!("{}", user.to_pretty_json());
-    let Ok(user2) = User::from_json(&user.to_json()) else {
-        eprintln!("Unable to parse!");
-        return;
+    let user2 = match User::from_json(&user.to_json()) {
+        Ok(res) => res,
+        Err(err) => {
+            eprintln!("{}", err);
+            return;
+        }
     };
     println!("{:?}", user2)
 }
