@@ -21,9 +21,16 @@ cargo run --release
 
 - Input file: `samples/large-file.json` (26,141,343 bytes)
 - Iterations: 100
-- File read + parse total: 38.276 s
-- Average per iteration: 382.760 ms
-- Throughput: 65.13 MiB/s
+- File read + parse timings (memory sampling disabled):
+  - Total: 37.608 s
+  - Minimum: 360.700 ms
+  - Maximum: 402.935 ms
+  - Average: 376.078 ms per iteration
+  - Throughput: 66.29 MiB/s
+- Sampled peak process memory (RSS), separate pass:
+  - Minimum: 243.42 MiB
+  - Maximum: 319.01 MiB
+  - Average: 273.30 MiB
 
 Append a new entry below when the parser is changed and benchmarked:
 

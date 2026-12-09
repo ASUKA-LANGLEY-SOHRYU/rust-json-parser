@@ -6,6 +6,7 @@ edition = "2024"
 
 [dependencies]
 json_node_derive = { path = "./json_node_derive" }
+sysinfo = "0.40.5"
 
 [dev-dependencies]
 trybuild = "1"
